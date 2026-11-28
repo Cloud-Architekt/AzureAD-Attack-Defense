@@ -160,7 +160,7 @@ Microsoft provides built-in visualization which requires Log Analytics workspace
 - [Azure AD Dashboards](https://docs.microsoft.com/en-us/azure/active-directory/reports-monitoring/howto-install-use-log-analytics-views?WT.mc_id=AZ-MVP-5003945):
 Azure AD Dashboard views are available for "Account Provisioning" and "Sign-In Events" but seems little bit outdated.
 - [Usage and Insights](https://docs.microsoft.com/en-us/azure/active-directory/authentication/howto-authentication-methods-usage-insights?WT.mc_id=AZ-MVP-5003945):
-An overview about registered/usage of "authentication methods" and "Azure AD-integrated apps" activity are available in the "Azure Portal". These usage statistics are also available via "[Microsoft Graph API](https://docs.microsoft.com/en-us/graph/api/resources/authenticationmethods-usage-insights-overview?view=graph-rest-beta)". The following [sample script](https://docs.microsoft.com/en-us/samples/azure-samples/azure-mfa-authentication-method-analysis/azure-mfa-authentication-method-analysis/) analyse the statistics to make recommendations.
+An overview about registered/usage of "authentication methods" and "Azure AD-integrated apps" activity are available in the "Azure Portal". These usage statistics are also available via "[Microsoft Graph API](https://docs.microsoft.com/en-us/graph/api/resources/authenticationmethods-usage-insights-overview?view=graph-rest-beta)". The following [sample script](https://github.com/Azure-Samples/azure-mfa-authentication-method-analysis) analyse the statistics to make recommendations.
 - Log Analytics Solutions:
     - [AD Health Check](https://docs.microsoft.com/en-us/azure/azure-monitor/insights/ad-assessment?WT.mc_id=AZ-MVP-5003945):
     Optimize your Active Directory environment with the "Active Directory Health Check" solution in Azure Monitor
@@ -187,7 +187,7 @@ Azure Monitor is able to trigger complex actions based on defined rules (such as
 - Pay attention to missing audit logs of privileged activities in Azure Monitor.
     - Example: [Azure EA portal and changes of ownership will not be audited](https://www.cloud-architekt.net/azure-ea-management-security-considerations/?WT.mc_id=AZ-MVP-5003945) but has effects on Azure RBAC!
 - [Rate limitation of "Azure Alerts"](https://docs.microsoft.com/en-us/azure/azure-monitor/platform/alerts-rate-limiting?WT.mc_id=AZ-MVP-5003945) should be considered for your service emergency and operational notifications.
-- [Identity Protection provides APIs](https://docs.microsoft.com/en-us/graph/api/resources/identityprotection-root?view=graph-rest-beta) to get events and risk status of your users.
+- [Identity Protection provides APIs](https://learn.microsoft.com/en-us/graph/api/resources/identityprotection-overview?view=graph-rest-beta) to get events and risk status of your users.
 - I can strongly recommended to test and validate the detection mechanism in "Identity Protection" (as described in the [blog post by Sami Lampuu](https://samilamppu.com/2020/10/09/azure-ad-identity-protection-deep-diver-part-2/)). Take care on the delay and latency between attack and detection of the various mechanism. Keep in mind, risk response (as part of the "Risk Policies") must be in accord with your Azure AD implementation.
     - Example: Force password change by risky sign-in detection works only in hybrid environments if password write-back is allowed.
 - Consider the limitations and behavior of "[Identity Protection and External Users (B2B Guests)](https://docs.microsoft.com/en-us/azure/active-directory/identity-protection/concept-identity-protection-b2b?WT.mc_id=AZ-MVP-5003945)"
@@ -354,7 +354,7 @@ Automation of (governance) actions can be realized by "PowerAutomate". Microsoft
     - Example: Suspended user will be reactivated after next Azure AD Connect sync interval.
 - MDA API can be easily discovered and tested by using the [postman collection](https://github.com/richlilly2004/CloudAppSecurity/blob/master/Postman/Microsoft%20Cloud%20App%20Security.postman_collection.json) (from Rich Lilly).
 - Office 365 App Connector needs at least one assigned licensed user even if you want to use it to collect all Azure AD events only.
-- Implement a process and simulate [investigation of anomaly detection alerts](https://docs.microsoft.com/en-us/cloud-app-security/investigate-anomaly?WT.mc_id=M365-MVP-5003945)!
+- Implement a process and simulate [investigation of anomaly detection alerts](https://learn.microsoft.com/en-us/defender-cloud-apps/investigate-anomaly-alerts?WT.mc_id=M365-MVP-5003945)!
 - MDA is very useful and efficient to monitor suspicious privileged tasks in Azure.
     - Elevated Global Admin permissions on Azure Management (as already mentioned in the sample) is one of the use cases which can be (as far as I know) only be monitored by MDA. Sami Lamppu has written a [detailed blog post](https://samilamppu.com/2020/06/18/monitor-elevated-global-admin-account-usage/) about it!
 - RBAC in MDA doesn't allow assignment of roles to Azure AD groups (only users are supported).
